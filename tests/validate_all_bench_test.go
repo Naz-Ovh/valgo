@@ -9,7 +9,7 @@ import (
 func buildBenchIntPipeSet(fieldCount int) v.PipeSet {
 	pipes := make([]v.PipeFace, 0, fieldCount)
 
-	for i := 0; i < fieldCount; i++ {
+	for i := range fieldCount {
 		value := i + 100
 		pipes = append(pipes, v.IntPipe(
 			value,
@@ -30,7 +30,7 @@ func buildBenchStringPipeSet(fieldCount int) v.PipeSet {
 	pipes := make([]v.PipeFace, 0, fieldCount)
 	value := "bench.user+valgo@example.com"
 
-	for i := 0; i < fieldCount; i++ {
+	for range fieldCount {
 		pipes = append(pipes, v.StringPipe(
 			value,
 			v.NotEmpty(),

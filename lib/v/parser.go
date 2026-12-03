@@ -1,7 +1,7 @@
 package v
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"io"
 )
 
@@ -54,7 +54,7 @@ func ValidateAllParallel(s Schema) error {
 // any kind of error exists.
 func Parse(reader io.Reader, to Schema) error {
 	return parseWithDecoder(func(v any) error {
-		return json.NewDecoder(reader).Decode(v)
+		return DecodeJSON(reader, v)
 	}, to, false)
 }
 
@@ -65,7 +65,7 @@ func Parse(reader io.Reader, to Schema) error {
 // any kind of error exists.
 func ParseFull(reader io.Reader, to Schema) error {
 	return parseWithDecoder(func(v any) error {
-		return json.NewDecoder(reader).Decode(v)
+		return DecodeJSON(reader, v)
 	}, to, true)
 }
 
@@ -76,7 +76,7 @@ func ParseFull(reader io.Reader, to Schema) error {
 // when the first error happen it return immediately.
 func ParseBytes(data []byte, to Schema) error {
 	return parseWithDecoder(func(v any) error {
-		return json.Unmarshal(data, v)
+		return json.Unmarshal(data, v, contract)
 	}, to, false)
 }
 
@@ -86,7 +86,7 @@ func ParseBytes(data []byte, to Schema) error {
 // returns full list of errors.
 func ParseBytesFull(data []byte, to Schema) error {
 	return parseWithDecoder(func(v any) error {
-		return json.Unmarshal(data, v)
+		return json.Unmarshal(data, v, contract)
 	}, to, true)
 }
 

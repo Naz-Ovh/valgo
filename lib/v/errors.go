@@ -1,7 +1,8 @@
 package v
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"strings"
 )
 
@@ -30,12 +31,12 @@ func (e *PipeError) Unwrap() error {
 	return e.Err
 }
 
-// MarshalJSON ensures the underlying error string is serialized properly.
-func (e *PipeError) MarshalJSON() ([]byte, error) {
-	return json.Marshal(map[string]string{
+// MarshalJSONTo ensures the underlying error string is serialized properly.
+func (e *PipeError) MarshalJSONTo(enc *jsontext.Encoder) error {
+	return json.MarshalEncode(enc, map[string]string{
 		"key": e.Key,
 		"msg": e.Err.Error(),
-	})
+	}, contract)
 }
 
 // ValidationErrors represents multiple validation errors.
@@ -72,8 +73,8 @@ type ParseError struct {
 	PostError       error `json:"-"`
 }
 
-// MarshalJSON ensures the underlying errors are serialized properly.
-func (e *ParseError) MarshalJSON() ([]byte, error) {
+// MarshalJSONTo ensures the underlying errors are serialized properly.
+func (e *ParseError) MarshalJSONTo(enc *jsontext.Encoder) error {
 	m := make(map[string]any)
 	if e.PreError != nil {
 		m["pre_error"] = e.PreError.Error()
@@ -87,7 +88,7 @@ func (e *ParseError) MarshalJSON() ([]byte, error) {
 	if e.PostError != nil {
 		m["post_error"] = e.PostError.Error()
 	}
-	return json.Marshal(m)
+	return json.MarshalEncode(enc, m, contract)
 }
 
 func (e *ParseError) Error() string {

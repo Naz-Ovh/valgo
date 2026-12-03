@@ -1,0 +1,5 @@
+{"key":"\u003c\u003e\u0026é","msg":"bad �"}
+{}
+{"parse_error":"bad","post_error":"end","pre_error":"\u003cpre\u003e","validation_error":[{"key":"\u003c\u003e\u0026é","msg":"bad �"}]}
+null
+[]

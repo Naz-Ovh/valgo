@@ -5,7 +5,7 @@ package is
 import (
 	"encoding/base32"
 	"encoding/base64"
-	"encoding/json"
+	"encoding/json/jsontext"
 	"encoding/xml"
 	"net"
 	"net/url"
@@ -152,8 +152,7 @@ func IsHexDecimal(v string) bool {
 
 // Data format validation
 func IsJSON(v string) bool {
-	var js json.RawMessage
-	return json.Unmarshal([]byte(v), &js) == nil
+	return jsontext.Value(v).IsValid(jsontext.AllowDuplicateNames(true), jsontext.AllowInvalidUTF8(true))
 }
 
 // IsXML validates whether the string is valid XML data.
